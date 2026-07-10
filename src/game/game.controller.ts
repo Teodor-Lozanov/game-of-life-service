@@ -1,6 +1,6 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Inject, Injectable } from '@nestjs/common';
 import { GameService } from './application/game.service';
-import { toInitialSeedGridResponseDto } from './mapper/game.mapper';
+import { toGridStateResponseDto } from './mapper/game.mapper';
 
 @Controller('game')
 export class GameController {
@@ -9,6 +9,18 @@ export class GameController {
   @Get()
   getInitialSeed() {
     const grid = this.gameService.getInitialSeed();
-    return toInitialSeedGridResponseDto(grid);
+    return toGridStateResponseDto(grid);
   }
+}
+
+interface UsersRepository {}
+
+export const USERS_REPOSITORY = Symbol('USERS_REPOSITORY');
+
+@Injectable()
+export class SomeService {
+  constructor(
+    @Inject(USERS_REPOSITORY)
+    private asd: UsersRepository,
+  ) {}
 }

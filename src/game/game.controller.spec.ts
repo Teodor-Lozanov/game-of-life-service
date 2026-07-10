@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { GameController } from './game.controller';
 import { GameService } from './application/game.service';
-import { CellState } from './domain/types/cell-state.type';
+import { GridMatrix } from './domain/types/cell-state.type';
 
 describe('GameController', () => {
   let controller: GameController;
@@ -29,7 +29,7 @@ describe('GameController', () => {
   });
 
   it('returns the initial grid seed response dto', () => {
-    const grid: CellState[][] = [
+    const grid: GridMatrix = [
       [0, 1],
       [1, 1],
     ];

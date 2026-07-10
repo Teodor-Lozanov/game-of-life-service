@@ -1,9 +1,9 @@
-import { CellState } from '../domain/types/cell-state.type';
+import { GridMatrix } from '../domain/types/cell-state.type';
 import { toInitialSeedGridResponseDto } from './game.mapper';
 
 describe('toInitialSeedGridResponseDto', () => {
   it('maps a cell state grid to dto', () => {
-    const grid: CellState[][] = [
+    const grid: GridMatrix = [
       [0, 1, 1],
       [1, 1, 1],
     ];
