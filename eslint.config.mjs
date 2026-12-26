@@ -1,17 +1,17 @@
 // @ts-check
-import eslint from '@eslint/js';
-import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
-import globals from 'globals';
-import tseslint from 'typescript-eslint';
 
-export default tseslint.config(
+import js from '@eslint/js';
+import eslintConfigPrettier from 'eslint-config-prettier/flat';
+import globals from 'globals';
+import ts from 'typescript-eslint';
+
+export default ts.config(
   {
-    ignores: ['eslint.config.mjs'],
+    ignores: ['dist/**', 'eslint.config.mjs'],
   },
-  eslint.configs.recommended,
-  ...tseslint.configs.recommendedTypeChecked,
-  eslintPluginPrettierRecommended,
   {
+    files: ['**/*.ts'],
+    extends: [js.configs.recommended, ...ts.configs.recommendedTypeChecked],
     languageOptions: {
       globals: {
         ...globals.node,
@@ -24,12 +24,5 @@ export default tseslint.config(
       },
     },
   },
-  {
-    rules: {
-      '@typescript-eslint/no-explicit-any': 'off',
-      '@typescript-eslint/no-floating-promises': 'warn',
-      '@typescript-eslint/no-unsafe-argument': 'warn',
-      "prettier/prettier": ["error", { endOfLine: "auto" }],
-    },
-  },
+  eslintConfigPrettier,
 );
